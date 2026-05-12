@@ -10,19 +10,19 @@ def add_user(users_data: list) -> None:
 
 def remove_user(users_data: list) -> None:
     user_to_remove = input("Podaj imię znajomego do usunięcia: ")
-    for user in users:
+    for user in users_data:
         if user["name"] == user_to_remove:
             users_data.remove(user)
 
 def update_user(users_data: list) -> None:
     user_to_update = input("Podaj imię znajomego do usunięcia: ")
-    for user in users:
+    for user in users_data:
         if user["name"] == user_to_update:
             user['name'] = input("Wprowadź nowe imię użytkownika: ")
             user['locstion'] = input("Wprowadź nowe miasto: ")
 
 def update_user_post(users_data: list) -> None:
     user_to_update = input("Podaj imię znajomego do usunięcia: ")
-    for user in users:
+    for user in users_data:
         if user["name"] == user_to_update:
             user['posts'].append(input("Co słychać? "))
