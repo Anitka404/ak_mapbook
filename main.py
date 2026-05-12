@@ -1,45 +1,7 @@
-# Definicja prostej struktury danych obejmującej przykładowego użytkownika
-from random import choice
+from ak_mapbook_lib.model import users
+from ak_mapbook_lib.controler import read_users, add_user, remove_user, update_user, update_user_post
 
-users = [
-    {'name': "Artur", 'location': "Łomża",
-     'posts': ["Sprzedam mercedesa", "Kupię skrzynię biegów", "Kto dzisiaj idzie biegać?"]},
-    {'name': "Daniel", 'location': "Legionowo",
-     'posts': ["Mój kod nie działa, pomocy!!!"]},
-    {'name': "Kamil", 'location': "Ciechanów",
-     'posts': ["Czy ktoś już zrobił sprawozdanie z PPyth?"]},
-
-]
-
-
-def read_users(users_data: list) -> None:
-    for user in users_data:
-        print(f"Twój znajomy {user['name']} z miejscowości {user['location']} opublikował post {user['posts'][-1]}")
-
-
-def add_user(users_data: list) -> None:
-    users_data.append({'name': input("Podaj imię użytkownika: "), 'location': input("Miasto: "),
-                       'posts': ["Dołączono do znajomych"]})
-
-
-def remove_user(users_data: list) -> None:
-    user_to_remove = input("Podaj imię znajomego do usunięcia: ")
-    for user in users:
-        if user["name"] == user_to_remove:
-            users.remove(user)
-
-def update_user(users_data: list) -> None:
-    user_to_update = input("Podaj imię znajomego do usunięcia: ")
-    for user in users:
-        if user["name"] == user_to_update:
-            user['name'] = input("Wprowadź nowe imię użytkownika: ")
-            user['locstion'] = input("Wprowadź nowe miasto: ")
-
-def update_user_post(users_data: list) -> None:
-    user_to_update = input("Podaj imię znajomego do usunięcia: ")
-    for user in users:
-        if user["name"] == user_to_update:
-            user['posts'].append(input("Co słychać? "))
+def main():
 
 while True:
     print("========MENU========")
@@ -64,3 +26,7 @@ while True:
         update_user(users)
     if choice == "5":
         update_user_post(users)
+
+
+if __name__ == "__main__":
+    main()
